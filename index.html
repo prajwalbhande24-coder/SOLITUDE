@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Solitude | Harmony in Motion</title>
+    <style>
+        :root {
+            /* Palette Configuration */
+            --bg-primary: #f8f6f0;
+            --bg-mist: #e8edea;
+            --bg-clay: #f4ece8;
+            --bg-stone: #eaedee;
+            --bg-midnight: #1a2220;
+            
+            --text-primary: #121816;
+            --text-muted: #535e59;
+            --text-light: #f8f6f0;
+            --accent-border: #cbd3cf;
+            --font-serif: "Georgia", "Times New Roman", serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+
+        /* Top Progress Bar */
+        .progress-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: var(--text-primary);
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.2s ease-out;
+        }
+
+        /* Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2.5rem;
+            background: rgba(248, 246, 240, 0.85);
+            backdrop-filter: blur(8px);
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+            padding-bottom: 0.25rem;
+            transition: color 0.3s ease, border-color 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        nav a.active, nav a:hover {
+            color: var(--text-primary);
+            border-bottom-color: var(--text-primary);
+        }
+
+        /* Full Screen Sections */
+        section {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .content-box {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .category-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .quote-heading {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            line-height: 1.25;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .quote-heading i {
+            font-style: italic;
+        }
+
+        .description-text {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Action Buttons Styling */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid var(--text-primary);
+        }
+
+        .btn-primary {
+            background-color: var(--text-primary);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-primary);
+            color: var(--bg-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Distinct Background Colors for Sections */
+        #part-1 { background-color: var(--bg-primary); }
+        #part-2 { background-color: var(--bg-mist); }
+        #part-3 { background-color: var(--bg-clay); }
+        #part-4 { background-color: var(--bg-stone); }
+
+        /* Banner Section */
+        .banner-section {
+            min-height: 50vh;
+            background-color: var(--bg-midnight);
+            color: var(--text-light);
+        }
+
+        .banner-section .category-label {
+            color: var(--accent-border);
+        }
+
+        /* Decorative Elements */
+        .line-divider {
+            width: 1px;
+            height: 48px;
+            background-color: var(--accent-border);
+            margin: 3rem auto 0 auto;
+        }
+
+        .arrow-down {
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            scroll-snap-align: start;
+            padding: 5rem 1.5rem;
+            background-color: var(--bg-primary);
+            border-top: 1px solid var(--accent-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        footer nav {
+            margin-top: 0.5rem;
+        }
+
+        .copyright-text {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        /* Mobile View Adjustment */
+        @media (max-width: 768px) {
+            header {
+                padding: 1.25rem;
+            }
+            nav {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-indicator" id="progress"></div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="brand-title">Solitude</div>
+        <nav>
+            <a href="#part-1" class="nav-link active">Reflections</a>
+            <a href="#part-2" class="nav-link">Focus</a>
+            <a href="#part-3" class="nav-link">Action</a>
+            <a href="#part-4" class="nav-link">Awareness</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section 1 -->
+        <section id="part-1">
+            <div class="content-box reveal">
+                <span class="category-label">I. THE PROCESS</span>
+                <h1 class="quote-heading">
+                    “Experimentation yields <i>understanding</i>.”
+                </h1>
+                <p class="description-text">
+                    Progress is rarely a straight path. It unfolds through continuous adaptation where missteps offer our clearest insights. By acknowledging setbacks, we build the foundation for deliberate refinement.
+                </p>
+                
+                <!-- Action Buttons: LinkedIn, Share via Mail, Contact Mail -->
+                <div class="btn-group">
+                    <!-- Connect to your LinkedIn profile -->
+                    <a href="https://www.linkedin.com/in/prajwal-bhande-00a9bb337?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        LinkedIn
+                    </a>
+
+                    <!-- Shares this page via the user's email client -->
+                    <button class="btn btn-secondary" onclick="shareViaMail()">
+                        Share 
+                    </button>
+
+                    <!-- Direct contact email (Replace with your actual email) -->
+                    <!-- Direct contact email (Replace with your actual email) -->
+                    <a href="mailto:prajwal.bhande24@mmit.edu.in " class="btn btn-secondary">
+                        Contact Me
+                    </a>
+                    
+                </div>
+
+                <div class="arrow-down">↓</div>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="part-2">
+            <div class="content-box reveal">
+                <span class="category-label">II. THE QUIET</span>
+                <h2 class="quote-heading">
+                    Conserve words, <i>demonstrate purpose</i>.
+                </h2>
+                <p class="description-text">
+                    Ambition remains theoretical until expressed through dedicated practice. Meaningful achievement develops quietly under sustained focus. Let your accomplishments communicate your dedication.
+                </p>
+                <div class="line-divider"></div>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section id="part-3">
+            <div class="content-box reveal">
+                <span class="category-label">III. THE MOMENTUM</span>
+                <h2 class="quote-heading">
+                    Inspiration ignites, but <b>discipline sustains</b>.
+                </h2>
+                <p class="description-text">
+                    Ideas create initial energy, but systematic execution delivers real results. Capability blossoms only when deliberate, consistent action takes place every single day.
+                </p>
+                <div class="line-divider"></div>
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section id="part-4">
+            <div class="content-box reveal">
+                <span class="category-label">IV. THE PRESENT</span>
+                <h2 class="quote-heading">
+                    “The experience is <i>here</i>.”
+                </h2>
+                <p class="description-text">
+                    We frequently anticipate future milestones, overlooking the value of the present hour. Cultivating awareness allows us to fully engage with life as it naturally happens.
+                </p>
+            </div>
+        </section>
+
+        <!-- Banner Section -->
+        <section class="banner-section">
+            <div class="content-box reveal">
+                <span class="category-label">RETURN TO THE CENTER</span>
+                <p class="description-text" style="color: var(--accent-border);">Pause, observe, and begin again.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="brand-title">Solitude</div>
+        <nav>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Overview</a>
+        </nav>
+        <p class="copyright-text">
+            © 2026 Solitude. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        // Progress Bar Calculation
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const percentage = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progress').style.width = percentage + '%';
+        });
+
+        // Intersection Observer for Animations
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Active Link Highlight
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('main section[id]');
+
+        window.addEventListener('scroll', () => {
+            let currentSection = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Opens mail app to let visitors share this website link to anyone
+        function shareViaMail() {
+            const pageUrl = window.location.href;
+            const subject = encodeURIComponent("Check out Solitude");
+            const body = encodeURIComponent(`Hey,\n\nI thought you might find this interesting:\n${pageUrl}`);
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
